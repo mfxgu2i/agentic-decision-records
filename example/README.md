@@ -30,5 +30,5 @@ cd example/
 
 このディレクトリには、[README](../README.md) の導入手順をそのまま適用しています。
 `.claude/skills/decision-record` は、リポジトリ直下の [skills/decision-record/](../skills/decision-record/) を指すシンボリックリンクです。スキルの本体はそちらにあります。
-`AGENTS.md` の「プロジェクトの決定事項」の節は、`skills/decision-record/references/setup.md` にある節の原文と同じ内容に保ちます。変更するときは `setup.md` を先に直し、その内容をこちらに反映してください。
+`AGENTS.md` の「決定記録の参照と更新」の節は、`skills/decision-record/references/setup.md` にある節の原文と同じ内容に保ちます。変更するときは `setup.md` を先に直し、その内容をこちらに反映してください。
 このexample固有の内容は、`docs/decisions/` と `sample-app/` だけです。
