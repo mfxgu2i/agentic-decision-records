@@ -51,7 +51,7 @@ function parseRecord(text) {
 function checkRecord(name, record, fileNames, errors) {
   const { keys, fields } = record;
   if (keys.slice(0, 3).join(",") !== "description,status,date") {
-    errors.push(`${name}: frontmatter の先頭が description、status、date の順になっていません`);
+    errors.push(`${name}: frontmatter の先頭が description・status・date の順になっていません`);
   }
   if (!fields.description) errors.push(`${name}: description がありません`);
   if (!STATUSES.includes(fields.status)) {
