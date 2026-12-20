@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 
-const STATUSES = ["proposed", "accepted", "rejected", "deprecated", "superseded"];
+const STATUSES = ["proposed", "accepted", "deprecated", "superseded"];
 const LISTED_STATUSES = ["proposed", "accepted"];
 const RECORD_FILE = /^(\d{4})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 const INDEX_LINE = /^- (\[proposed\] )?\[(.+)\]\(([^)]+)\) — (.+)$/;
@@ -124,7 +124,9 @@ function checkRecord(name, record, fileNames, errors) {
     errors.push(`${name}: frontmatter の先頭が description・status・date の順になっていません`);
   }
   if (!fields.description) errors.push(`${name}: description がありません`);
-  if (!STATUSES.includes(fields.status)) {
+  if (fields.status === "rejected") {
+    errors.push(`${name}: rejected は廃止したステータスです。「〜しない」という結論の accepted に直すか、記録を削除するかをユーザーに確認してください`);
+  } else if (!STATUSES.includes(fields.status)) {
     errors.push(`${name}: status「${fields.status ?? ""}」は定義されたステータスではありません`);
   }
   if (!DATE.test(fields.date ?? "")) {
