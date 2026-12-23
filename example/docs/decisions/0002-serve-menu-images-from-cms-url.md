@@ -22,7 +22,7 @@ superseded_by: 0003-route-menu-images-through-cdn.md
 
 メニュー画像には、CMSのAPIが返すURLを加工せずに使う。
 
-## 影響
+## 結果
 
 - 配信経路がCMSだけで済み、構成が単純になる
 - 画像の転送量がCMSの契約プランの上限に直接効く

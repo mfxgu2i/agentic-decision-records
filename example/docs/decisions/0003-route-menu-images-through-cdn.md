@@ -22,11 +22,10 @@ date: 2026-07-10
 ## 決定事項
 
 メニュー画像はCDN経由で配信する。CMSのURLを画面やAPIレスポンスに直接出さず、
-必ず `getMenuImageUrl()` を通してCDNのURLに変換する。
+必ず `getMenuImageUrl()` を通してCDNのURLに変換する。CMSのURLを直接使うコードはレビューで差し戻す。
 
-## 影響
+## 結果
 
 - CDNの移行やドメイン変更の影響範囲が `getMenuImageUrl()` に閉じる
-- CMSのURLを直接使うコードはレビューで差し戻す
 - CDNのキャッシュが効くため、画像の差し替えがすぐには反映されなくなる。
   当面の扱いは [キャッシュ更新の方式を決める論点](0005-keep-image-url-format-until-cache-strategy.md) にある
